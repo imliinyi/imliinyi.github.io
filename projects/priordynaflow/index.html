@@ -1,8 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PriorDynaFlow: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration"><title>PriorDynaFlow | Yi Lin</title><link rel="stylesheet" href="../../assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header class="top"><a class="brand" href="../../index.html">Yi Lin</a><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../index.html#publications">Publications</a><a href="#cite">Citation</a></nav></header><main id="main"><div class="screen"><header class="pro-hero"><p class="venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2026</p><h1>PriorDynaFlow: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration</h1><p class="byline"><a href="../../index.html"><strong>Yi Lin</strong></a>, Lujin Zhao, Yijie Shi</p><p class="byline">Beijing University of Posts and Telecommunications</p><div class="links"><a href="https://doi.org/10.1109/ICASSP55912.2026.11462751">Paper</a><a href="https://arxiv.org/abs/2509.14547">arXiv</a><a href="https://github.com/imliinyi/PriorDynaFlow">Code</a><a href="#cite">BibTeX</a></div></header><section class="proj-content abstract"><h2>Abstract</h2><p>PriorDynaFlow constructs workflows during execution rather than following a fixed sequence of agents. A Q-table narrows the choice of the next role, and the active agent selects a handoff or stops based on progress on the current task.</p></section><section class="proj-content"><h2>Method</h2><figure class="paper-figure"><a href="https://arxiv.org/html/2509.14547v1"><img src="../../assets/priordynaflow.png" alt="PriorDynaFlow architecture showing coordination among agents and Q-learning" loading="lazy"></a><figcaption>An overview of agent handoffs guided by the Q-table. <a href="https://arxiv.org/html/2509.14547v1">Figure from the paper</a>.</figcaption></figure><ol class="body-list"><li><strong>Learn a prior.</strong> Q-learning estimates useful transitions between agent roles from earlier runs. Cold-start exploration gives the system a chance to try a wider set of transitions.</li><li><strong>Route on current progress.</strong> At each step, the active agent chooses among candidate roles using the state of the task.</li><li><strong>Limit unnecessary work.</strong> Pruning and early stopping reduce the need to invoke more agents than the task requires.</li></ol></section><section class="proj-content"><h2>Evaluation</h2><p>The paper evaluates pass@1 on HumanEval and MBPP for code generation, and on GSM8K and MATH for mathematical reasoning. It also compares token use and cost against workflow baselines and studies adaptation on a mixed coding and mathematics workload.</p></section><section class="proj-content" id="cite"><h2>Citation</h2><pre>@inproceedings{lin-etal-2026-priordynaflow,
-  title = {{(P)rior(D)yna(F)low}: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration},
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriorDynaFlow | Yi Lin</title>
+<meta name="description" content="PriorDynaFlow: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration">
+<link rel="canonical" href="https://imliinyi.github.io/projects/priordynaflow/">
+<meta property="og:title" content="PriorDynaFlow | Yi Lin">
+<meta property="og:description" content="PriorDynaFlow: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7" stroke="#096a5f" stroke-width="2.2" stroke-linejoin="round"/></svg>Yi Lin</a>
+<nav aria-label="Main"><a href="../../index.html#publications">Publications</a><a href="#results">Results</a><a href="#cite">BibTeX</a></nav></div></header>
+<main id="main" class="wrap project">
+
+<header class="hero">
+<div class="venue">ICASSP 2026</div>
+<h1>PriorDynaFlow<span>A Priori Dynamic Workflow Construction via Multi-Agent Collaboration</span></h1>
+<p class="authors"><a href="../../index.html">Yi Lin</a>, Lujin Zhao, Yijie Shi</p>
+<p class="institution">Beijing University of Posts and Telecommunications</p>
+<div class="actions"><a class="ext primary" href="https://doi.org/10.1109/ICASSP55912.2026.11462751">Paper</a><a class="ext" href="https://github.com/imliinyi/PriorDynaFlow">Code</a><a class="ext" href="https://arxiv.org/abs/2509.14547">arXiv</a><a href="#cite">BibTeX ↓</a></div>
+</header>
+<section class="summary"><h2>When several agents can help with a task, how should the team decide who acts next and when to stop?</h2><p>PriorDynaFlow learns which handoffs have worked in earlier tasks. At each step, the active agent uses those estimates and the work so far to choose a collaborator or finish the task.</p></section>
+<section><h2>Method</h2>
+<figure><a href="../../assets/priordynaflow.png" aria-label="Open full-size figure"><img src="../../assets/priordynaflow.png" width="787" height="617" alt="A task follows a sequence of handoffs. Feedback from each run informs later routes."></a>
+<figcaption>A task follows a sequence of handoffs. Feedback from each run informs later routes. <a href="../../assets/priordynaflow.png">Full size ↗</a></figcaption></figure>
+<ol><li><h3>Learn from past handoffs</h3><p>During early runs, the system explores transitions between roles. Q-learning updates a table of how useful each transition is for the eventual outcome.</p></li><li><h3>Choose the next role</h3><p>The Q-table narrows the candidate list. The active agent examines the partial solution and chooses the next role from that list.</p></li><li><h3>Stop when the work is done</h3><p>The agent can end the workflow when the current solution is sufficient. Feedback from the run informs later routing decisions.</p></li></ol></section>
+<section id="results"><h2>Results</h2><p>With Qwen2.5-Max, adding the learned prior raised average pass@1 from <strong>87.54% to 92.19%</strong>. The largest gain was on MBPP, where the score rose by 8.80 percentage points.</p><table><caption>Pass@1 · higher is better</caption><thead><tr><th scope="col">Task</th><th scope="col">Full system</th><th scope="col">Without prior</th></tr></thead>
+<tbody><tr><th scope="row">HumanEval</th><td><span class="track" aria-hidden="true"><i style="width:93.90%"></i></span>93.90%</td><td><span class="track" aria-hidden="true"><i style="width:87.58%"></i></span>87.58%</td></tr>
+<tr><th scope="row">MBPP</th><td><span class="track" aria-hidden="true"><i style="width:89.40%"></i></span>89.40%</td><td><span class="track" aria-hidden="true"><i style="width:80.60%"></i></span>80.60%</td></tr>
+<tr><th scope="row">GSM8K</th><td><span class="track" aria-hidden="true"><i style="width:96.36%"></i></span>96.36%</td><td><span class="track" aria-hidden="true"><i style="width:95.49%"></i></span>95.49%</td></tr>
+<tr><th scope="row">MATH</th><td><span class="track" aria-hidden="true"><i style="width:89.10%"></i></span>89.10%</td><td><span class="track" aria-hidden="true"><i style="width:86.50%"></i></span>86.50%</td></tr>
+</tbody></table><p class="note">Pass@1 measures how often the first proposed solution is correct. HumanEval and MBPP test code generation. GSM8K and MATH test mathematical reasoning.</p>
+<a class="ext source" href="https://arxiv.org/html/2509.14547v1">Table 1 in the preprint</a></section>
+<section id="cite"><h2>Citation</h2>
+<div class="tools"><button hidden id="copy" aria-live="polite">Copy BibTeX</button><a href="citation.bib" download>Download .bib ↓</a></div>
+<pre><code>@inproceedings{lin-etal-2026-priordynaflow,
+  title = {{PriorDynaFlow}: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration},
   author = {Lin, Yi and Zhao, Lujin and Shi, Yijie},
   booktitle = {2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
   year = {2026},
   doi = {10.1109/ICASSP55912.2026.11462751},
   url = {https://doi.org/10.1109/ICASSP55912.2026.11462751}
-}</pre><a href="citation.bib" download>Download BibTeX</a></section><section class="proj-content foot-links" aria-label="More research"><a href="../../index.html">Personal homepage</a><a href="../contract-coding/index.html">Contract-Coding project page</a></section></div></main><footer>Yi Lin · Beijing University of Posts and Telecommunications</footer></div></body></html>
+}</code></pre></section>
+<div class="more"><a href="../../index.html">← Yi Lin</a><a href="../contract-coding/index.html">Contract-Coding →</a></div>
+<script>
+const button = document.querySelector('#copy');
+const code = document.querySelector('pre code');
+button.hidden = false;
+button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = 'Text selected · copy manually';
+  }
+  setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2800);
+});
+</script>
+
+</main>
+<footer class="wrap"><span>Yi Lin · BUPT</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
