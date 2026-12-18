@@ -1,4 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Contract-Coding: Towards Repo-Level Generation via Structured Symbolic Paradigm"><title>Contract-Coding | Yi Lin</title><link rel="stylesheet" href="../../assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header class="top"><a class="brand" href="../../index.html">Yi Lin</a><nav class="nav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../index.html#publications">Publications</a><a href="#cite">Citation</a></nav></header><main id="main"><div class="screen"><header class="pro-hero"><p class="venue">Findings of the Association for Computational Linguistics (ACL), 2026</p><h1>Contract-Coding: Towards Repo-Level Generation via Structured Symbolic Paradigm</h1><p class="byline"><a href="../../index.html"><strong>Yi Lin</strong></a>, Lujin Zhao, Yijie Shi</p><p class="byline">Beijing University of Posts and Telecommunications</p><div class="links"><a href="https://aclanthology.org/2026.findings-acl.400/">Paper</a><a href="https://arxiv.org/abs/2604.13100">arXiv</a><a href="https://github.com/imliinyi/Contract-Coding">Code</a><a href="#cite">BibTeX</a></div></header><section class="proj-content abstract"><h2>Abstract</h2><p>Repository-scale code generation requires agents to agree on shared interfaces while implementing different files. Contract-Coding translates a user request into a structured language contract, uses a hierarchical execution graph to schedule independent work, and audits the generated files against the contract.</p></section><section class="proj-content"><h2>Method</h2><figure class="paper-figure"><a href="https://arxiv.org/html/2604.13100v1"><img src="../../assets/contract-coding.png" alt="Comparison of linear execution and contract-driven parallel execution" loading="lazy"></a><figcaption>Sequential execution compared with contract-driven parallel execution. <a href="https://arxiv.org/html/2604.13100v1">Figure from the paper</a>.</figcaption></figure><ol class="body-list"><li><strong>Language contract.</strong> The contract records module interfaces and dependencies so agents can work without reading one another’s entire implementations.</li><li><strong>Hierarchical execution graph.</strong> Agents implement files in parallel when their dependencies are ready.</li><li><strong>Contract auditing.</strong> Audits check the implementation against the contract and send inconsistent work back for repair.</li></ol></section><section class="proj-content"><h2>Evaluation</h2><p>The paper evaluates greenfield repository generation, compares against academic frameworks and commercial coding assistants, and ablates the contract and execution graph. On the Roguelike stress test, it reports 47% functional success. The method reduced structural failures in that setting, but local logic errors remained.</p></section><section class="proj-content" id="cite"><h2>Citation</h2><pre>@inproceedings{lin-etal-2026-contract-coding,
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract-Coding | Yi Lin</title>
+<meta name="description" content="Contract-Coding: Towards Repo-Level Generation via Structured Symbolic Paradigm">
+<link rel="canonical" href="https://imliinyi.github.io/projects/contract-coding/">
+<meta property="og:title" content="Contract-Coding | Yi Lin">
+<meta property="og:description" content="Contract-Coding: Towards Repo-Level Generation via Structured Symbolic Paradigm">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7" stroke="#096a5f" stroke-width="2.2" stroke-linejoin="round"/></svg>Yi Lin</a>
+<nav aria-label="Main"><a href="../../index.html#publications">Publications</a><a href="#results">Results</a><a href="#cite">BibTeX</a></nav></div></header>
+<main id="main" class="wrap project">
+
+<header class="hero">
+<div class="venue">Findings of ACL 2026</div>
+<h1>Contract-Coding<span>Towards Repo-Level Generation via Structured Symbolic Paradigm</span></h1>
+<p class="authors"><a href="../../index.html">Yi Lin</a>, Lujin Zhao, Yijie Shi</p>
+<p class="institution">Beijing University of Posts and Telecommunications</p>
+<div class="actions"><a class="ext primary" href="https://aclanthology.org/2026.findings-acl.400/">Paper</a><a class="ext" href="https://github.com/imliinyi/Contract-Coding">Code</a><a class="ext" href="https://arxiv.org/abs/2604.13100">arXiv</a><a href="#cite">BibTeX ↓</a></div>
+</header>
+<section class="summary"><h2>How can agents write different files in parallel when each file depends on code that does not exist yet?</h2><p>Contract-Coding turns a request into a shared specification of interfaces and dependencies. Agents use that specification to implement files in parallel, then check their work against the same contract.</p></section>
+<section><h2>Method</h2>
+<figure><a href="../../assets/contract-coding.png" aria-label="Open full-size figure"><img src="../../assets/contract-coding.png" width="1800" height="865" alt="A shared contract lets agents implement separate files for a Gomoku game in parallel."></a>
+<figcaption>A shared contract lets agents implement separate files for a Gomoku game in parallel. <a href="../../assets/contract-coding.png">Full size ↗</a></figcaption></figure>
+<ol><li><h3>Define the interfaces</h3><p>The language contract records what each module provides and which other modules it needs. A caller can use a function signature before the function body exists.</p></li><li><h3>Schedule independent files</h3><p>A hierarchical execution graph (HEG) tracks dependencies. Agents can start independent files together as soon as their prerequisites are ready.</p></li><li><h3>Audit and repair</h3><p>The auditor checks whether required files exist and whether their states and versions agree with the contract. Failed checks send work back for revision.</p></li></ol></section>
+<section id="results"><h2>Results</h2><p>On Roguelike, the hierarchical execution graph cut mean generation time from <strong>510 to 232 seconds</strong>. The overall score stayed at 47%. Agents could finish sooner, but errors in individual game mechanics still affected play.</p><table><caption>Generation time · lower is better</caption><thead><tr><th scope="col">Task</th><th scope="col">Full system</th><th scope="col">Without HEG</th></tr></thead>
+<tbody><tr><th scope="row">Gomoku</th><td><span class="track" aria-hidden="true"><i style="width:26.67%"></i></span>136 s</td><td><span class="track" aria-hidden="true"><i style="width:40.20%"></i></span>205 s</td></tr>
+<tr><th scope="row">Plane Battle</th><td><span class="track" aria-hidden="true"><i style="width:22.94%"></i></span>117 s</td><td><span class="track" aria-hidden="true"><i style="width:39.41%"></i></span>201 s</td></tr>
+<tr><th scope="row">City Sim</th><td><span class="track" aria-hidden="true"><i style="width:50.39%"></i></span>257 s</td><td><span class="track" aria-hidden="true"><i style="width:94.12%"></i></span>480 s</td></tr>
+<tr><th scope="row">Snake++</th><td><span class="track" aria-hidden="true"><i style="width:38.82%"></i></span>198 s</td><td><span class="track" aria-hidden="true"><i style="width:91.18%"></i></span>465 s</td></tr>
+<tr><th scope="row">Roguelike</th><td><span class="track" aria-hidden="true"><i style="width:45.49%"></i></span>232 s</td><td><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span>510 s</td></tr>
+</tbody></table><table><caption>Overall score · higher is better</caption><thead><tr><th scope="col">Task</th><th scope="col">Full system</th><th scope="col">Without HEG</th></tr></thead>
+<tbody><tr><th scope="row">Gomoku</th><td><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span>100%</td><td><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span>100%</td></tr>
+<tr><th scope="row">Plane Battle</th><td><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span>100%</td><td><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span>100%</td></tr>
+<tr><th scope="row">City Sim</th><td><span class="track" aria-hidden="true"><i style="width:87.00%"></i></span>87%</td><td><span class="track" aria-hidden="true"><i style="width:85.00%"></i></span>85%</td></tr>
+<tr><th scope="row">Snake++</th><td><span class="track" aria-hidden="true"><i style="width:80.00%"></i></span>80%</td><td><span class="track" aria-hidden="true"><i style="width:78.00%"></i></span>78%</td></tr>
+<tr><th scope="row">Roguelike</th><td><span class="track" aria-hidden="true"><i style="width:47.00%"></i></span>47%</td><td><span class="track" aria-hidden="true"><i style="width:47.00%"></i></span>47%</td></tr>
+</tbody></table><p class="note">Each score averages executability, interactivity and rule adherence across 10 runs. A score of 47% does not mean that 47% of the games passed all three checks.</p>
+<a class="ext source" href="https://arxiv.org/html/2604.13100v1">Table 1 in the preprint</a></section>
+<section id="cite"><h2>Citation</h2>
+<div class="tools"><button hidden id="copy" aria-live="polite">Copy BibTeX</button><a href="citation.bib" download>Download .bib ↓</a></div>
+<pre><code>@inproceedings{lin-etal-2026-contract-coding,
   title = {{Contract-Coding}: Towards Repo-Level Generation via Structured Symbolic Paradigm},
   author = {Lin, Yi and Zhao, Lujin and Shi, Yijie},
   booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
@@ -6,4 +52,28 @@
   pages = {8187--8206},
   doi = {10.18653/v1/2026.findings-acl.400},
   url = {https://aclanthology.org/2026.findings-acl.400/}
-}</pre><a href="citation.bib" download>Download BibTeX</a></section><section class="proj-content foot-links" aria-label="More research"><a href="../../index.html">Personal homepage</a><a href="../priordynaflow/index.html">PriorDynaFlow project page</a></section></div></main><footer>Yi Lin · Beijing University of Posts and Telecommunications</footer></div></body></html>
+}</code></pre></section>
+<div class="more"><a href="../../index.html">← Yi Lin</a><a href="../priordynaflow/index.html">PriorDynaFlow →</a></div>
+<script>
+const button = document.querySelector('#copy');
+const code = document.querySelector('pre code');
+button.hidden = false;
+button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = 'Text selected · copy manually';
+  }
+  setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2800);
+});
+</script>
+
+</main>
+<footer class="wrap"><span>Yi Lin · BUPT</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
