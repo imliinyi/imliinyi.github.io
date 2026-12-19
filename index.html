@@ -4,94 +4,126 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yi Lin | Beijing University of Posts and Telecommunications</title>
-  <meta name="description" content="Yi Lin, master’s student at BUPT. Research on multi-agent systems for software engineering, publications, and experience.">
+  <meta name="description" content="Yi Lin, master’s student at BUPT. Research on multi-agent systems, code generation, and privacy-preserving recommendation.">
   <link rel="canonical" href="https://imliinyi.github.io/">
   <style>
     * { box-sizing: border-box }
-    html { scroll-padding-top: 2rem; -webkit-text-size-adjust: 100% }
+    html { scroll-padding-top: 30px; -webkit-text-size-adjust: 100% }
     body {
+      --link: #125f59;
+      --secondary: #515d64;
+      --line: #d1d9d6;
+      background: white;
+      color: #283238;
+      font: 17px/1.58 "Segoe UI", Arial, sans-serif;
       margin: 0 auto;
-      width: min(55rem, 88%);
-      padding: clamp(2rem, 5vw, 4.8rem) 0 4rem;
-      font: 1.22rem/1.58 Georgia, "Times New Roman", serif;
-      background: #fff;
-      color: #222428;
+      width: min(1040px,90%);
+      padding: 52px 0 60px;
     }
-    h1, h2, h3, p, ul { margin: 0 }
-    h1, h2, h3 { line-height: 1.25 }
-    h1 { font-size: 3.25rem; letter-spacing: -.04em }
-    a { color: #174e83; text-decoration: none }
-    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 4px }
-    :focus-visible { outline: 2px solid #174e83; outline-offset: 3px }
-    header, nav, .details, .links, li, footer {
-      display: flex; align-items: baseline; flex-wrap: wrap;
-    }
-    header, li, footer { justify-content: space-between; gap: .5rem 1rem }
-    nav, .links, .dates, footer { font: 1rem/1.6 Arial, sans-serif }
-    nav { gap: .4rem 1.5rem }
-    .affiliation { margin: .75rem 0 1.55rem; line-height: 1.48; color: #3b414a }
-    .bio p + p { margin-top: .9rem }
-    section { margin-top: 2.85rem }
-    h2 {
-      font-size: 1.88rem;
-      padding-bottom: .45rem;
-      border-bottom: 1px solid #bec5cc;
-      font-weight: normal;
-      letter-spacing: -.02em;
-    }
-    article { margin: 1.65rem 0 0 }
-    article + article { margin-top: 2.1rem }
-    h3 { font-size: 1.36rem; letter-spacing: -.01em; text-wrap: pretty }
-    h3 a { color: inherit }
-    article .authors { margin-top: .35rem; font-size: 1.14rem }
+    .page { display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 58px; align-items: start }
+    h1,h2,h3,p,ul { margin: 0 }
+    ul { list-style: none; padding: 0 }
+    a,summary { color: var(--link); text-decoration: none }
+    a:hover,summary:hover { text-decoration: underline; text-underline-offset: 3px }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+    .skip { position: absolute; top: -100px; padding: 8px; background: white }
+    .skip:focus { top: 0 }
+    .identity { position: sticky; top: 48px }
+    h1 { font: 600 2.18em/1.16 Georgia,serif; letter-spacing: -.035em }
+    .place { font-size: .88em; line-height: 1.6; margin-top: 1em; color: #40454b }
+    nav { display: grid; gap: .52em; font-size: .87em; border-top: 1px solid var(--line); padding-top: 1.3em; margin-top: 1.4em }
+    nav a { width: fit-content }
+    .intro p + p { margin-top: .55em }
+    section { margin-top: 2.12em }
+    h2 { font: normal 1.38em/1.3 Georgia,serif; letter-spacing: -.025em; border-bottom: 1px solid var(--line); padding-bottom: .24em; margin-bottom: .65em }
+    h3 { font: 600 1em/1.42 "Segoe UI",Arial,sans-serif; letter-spacing: -.012em; text-wrap: pretty }
+    h3 a { color: #172a40 }
+    article + article { margin-top: 1.42em }
+    .authors { margin-top: .2em; font-size: .9em }
     .authors strong { font-weight: normal; text-decoration: underline; text-underline-offset: 3px }
-    .details { gap: .2rem 1.15rem; font-size: 1.14rem }
-    .links { gap: 1rem }
-    .summary { color: #40454c; font-size: 1.15rem; margin-top: .6rem }
-    ul { padding: .7rem 0 0; list-style: none }
-    li { padding: .6rem 0; line-height: 1.42 }
-    .dates { font-variant-numeric: tabular-nums; color: #505862; white-space: nowrap }
-    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #d6d9dd; color: #5a6169 }
-    @media (max-width: 830px) {
-      body { width: 89%; font-size: 1.14rem }
-      nav, .links, .dates, footer { font-size: .94rem }
-      h1 { font-size: 2.8rem }
-      h2 { font-size: 1.65rem }
-      h3 { font-size: 1.25rem }
-      article .authors, .details, .summary { font-size: 1.08rem }
+    .details { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1em 1em; color: #383e45; font-size: .95em }
+    .details > span:first-child { font-size: .94em }
+    .links { display: inline-flex; flex-wrap: wrap; gap: .9em; font-size: .87em }
+    .summary { margin-top: .37em; font-size: .9em; color: #474d54; line-height: 1.5 }
+    summary { font-size: .84em; cursor: pointer; list-style: none; width: fit-content; padding: .2em 0 }
+    summary::before { content: "+ "; font-family: monospace }
+    summary::-webkit-details-marker,.opened,details[open] .closed { display: none }
+    details[open] .opened { display: inline }
+    details[open] summary::before { content: "− " }
+    details p { margin: .4em 0 .75em; padding-left: 1em; border-left: 2px solid var(--line); font-size: .9em; color: #404953 }
+    li { font-size: .9em }
+    .news li { display: grid; grid-template-columns: 5.6em 1fr; gap: .65em; align-items: baseline; padding: .17em 0 }
+    .date,time { color: var(--secondary); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .94em }
+    .entry { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .05em 1em }
+    .records li + li { margin-top: 1em }
+    .records p { color: var(--secondary); margin-top: .15em; line-height: 1.5 }
+    .awards li + li { margin-top: .5em }
+    strong { font-weight: 600 }
+    footer { font-size: .84em; margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); color: var(--secondary); display: flex; justify-content: space-between }
+    @media (max-width: 870px) {
+      body { width: 89%; padding: 1.8em 0 2em }
+      .page { display: block }
+      .identity { position: static }
+      .place { margin-top: .6em }
+      nav { display: flex; gap: .25em 1em; flex-wrap: wrap; padding: .55em 0; margin: .95em 0 1.25em; border-bottom: 1px solid var(--line) }
+      nav a { padding: .2em 0 }
     }
-    @media (max-width: 680px) {
-      body { padding-bottom: 2rem }
-      header { display: block }
-      nav { margin-top: .6rem; gap: .25rem 1rem }
-      .affiliation { margin: 1.2rem 0; font-size: 1.05rem }
-      section { margin-top: 2.2rem }
-      article { margin-top: 1.3rem }
-      .links { flex-basis: 100%; gap: 1.1rem }
-      .links a { padding: .18rem 0 }
-      li { flex-direction: column; gap: .12rem; font-size: 1.07rem }
-      footer { margin-top: 1.5rem }
+    @media (max-width: 600px) {
+      h1 { font-size: 2em }
+      h2 { font-size: 1.32em }
+      section { margin-top: 1.8em }
+      .links { flex-basis: 100%; gap: 1em }
+      .links a { padding: .22em 0 }
+      .summary { margin-top: .2em }
+      summary { padding: .45em 0 }
+      .entry { flex-direction: column }
+      .news li { grid-template-columns: 5em 1fr; padding: .32em 0 }
+      .records li + li { margin-top: 1.1em }
+    }
+    @media (max-height: 560px) { .identity { position: static } }
+    @media print {
+      body { width: 100%; font-size: 11pt; padding: 0; color: black }
+      .page { display: block }
+      .identity { position: static; margin-bottom: 1em }
+      nav,.skip,details,footer,.links,.news { display: none }
+      section { margin-top: 1.25em }
+      article,li { break-inside: avoid }
+      h2 { break-after: avoid }
+      article + article { margin-top: .7em }
     }
   </style>
 </head>
 <body id="top">
-  <main id="main">
-    <header id="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="identity" id="about">
       <h1>Yi Lin</h1>
+      <p class="place">Master’s student<br>School of Cyberspace Security<br>Beijing University of Posts and Telecommunications</p>
       <nav aria-label="Main">
+        <a href="#news">News</a>
         <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
         <a href="#internships">Internships</a>
+        <a href="#honors">Honors</a>
         <a href="https://github.com/imliinyi">GitHub</a>
       </nav>
     </header>
-    <p class="affiliation">Master’s student, School of Cyberspace Security<br>
-      Beijing University of Posts and Telecommunications</p>
-    <div class="bio">
-      <p>My research focuses on multi-agent systems for software engineering, particularly repository-level code generation and workflow planning. I also work on privacy-preserving recommendation.</p>
-      <p>One question connects my two recent papers: what should coding agents decide in advance, and what can they decide as they work? In <a href="#contract-coding">Contract-Coding</a>, two agents can build a game’s interface and board logic in parallel once they agree on how to place a piece. In <a href="#priordynaflow">PriorDynaFlow</a>, agents use intermediate results to decide who should take the next step and when to stop.</p>
-    </div>
+    <main id="main">
+      <div class="intro">
+        <p>I study how AI agents work together to build software. My research focuses on the interfaces agents agree on before writing code and how they choose the next collaborator as a task unfolds.</p>
+        <p>I also study how recommender systems can learn across domains while keeping users’ interaction histories private.</p>
+      </div>
 
-    <section id="publications">
+      <section id="news" class="news">
+        <h2>News</h2>
+        <ul>
+          <li><time datetime="2026-07">Jul 2026</time><span><a href="#contract-coding">Contract-Coding</a> appeared in <em>Findings of ACL 2026</em>.</span></li>
+          <li><time datetime="2026-05">May 2026</time><span><a href="#priordynaflow">PriorDynaFlow</a> was part of <em>ICASSP 2026</em> in Barcelona.</span></li>
+          <li><time datetime="2026-02">Feb 2026</time><span><a href="#fedscope">FedSCOPE</a> was published in <em>Scientific Reports</em>.</span></li>
+        </ul>
+      </section>
+
+      <section id="publications">
       <h2>Selected Publications</h2>
       <article id="contract-coding">
         <h3><a href="projects/contract-coding/index.html">Contract-Coding: Towards Repo-Level Generation via Structured Symbolic Paradigm</a></h3>
@@ -105,7 +137,8 @@
             <a href="projects/contract-coding/index.html#cite">BibTeX</a>
           </span>
         </p>
-        <p class="summary">A shared specification lets agents implement separate files in parallel. On the Roguelike task, parallel scheduling reduced mean generation time from 510 to 232 seconds. The overall score stayed at 47%, highlighting the remaining challenge of getting the game logic right.</p>
+        <p class="summary">Agents agree on module interfaces before writing code, so they can implement dependent files in parallel.</p>
+        <details><summary><span class="closed">Research details</span><span class="opened">Hide details</span></summary><p>On the Roguelike task, parallel scheduling shortened mean generation time from 510 to 232 seconds. The overall score, which averages executability, interactivity and rule adherence, remained at 47%.</p></details>
       </article>
       <article id="priordynaflow">
         <h3><a href="projects/priordynaflow/index.html">PriorDynaFlow: A Priori Dynamic Workflow Construction via Multi-Agent Collaboration</a></h3>
@@ -119,7 +152,8 @@
             <a href="projects/priordynaflow/index.html#cite">BibTeX</a>
           </span>
         </p>
-        <p class="summary">Each agent uses past handoffs and the current solution to choose the next collaborator. With Qwen2.5-Max, adding the learned prior raised mean pass@1 from 87.54% to 92.19% across HumanEval, MBPP, GSM8K and MATH.</p>
+        <p class="summary">Agents learn from past collaborations to decide whom to involve next and when to stop.</p>
+        <details><summary><span class="closed">Research details</span><span class="opened">Hide details</span></summary><p>With Qwen2.5-Max, adding the learned prior raised mean pass@1 from 87.54% to 92.19% across HumanEval, MBPP, GSM8K and MATH.</p></details>
       </article>
       <article id="fedscope">
         <h3><a href="https://www.nature.com/articles/s41598-026-38628-y">FedSCOPE: Federated cross-domain sequential recommendation with decoupled contrastive learning and privacy-preserving semantic enhancement</a></h3>
@@ -128,27 +162,60 @@
           <span><em>Scientific Reports</em> 16, 7420 (2026)</span>
           <span class="links"><a href="https://www.nature.com/articles/s41598-026-38628-y">Paper</a></span>
         </p>
-        <p class="summary">FedSCOPE learns from activity across domains while keeping raw interaction histories local. It uses language models offline to enrich sparse user and item representations. In our experiments, this approach improved recommendation accuracy and cross-domain generalization.</p>
+        <p class="summary">We use offline language model representations to improve recommendations across domains while keeping raw user histories local.</p>
+        <details><summary><span class="closed">Research details</span><span class="opened">Hide details</span></summary><p>The model combines semantic information with contrastive learning to align preferences across domains. In experiments on real-world datasets, it improved recommendation accuracy and cross-domain generalization.</p></details>
       </article>
     </section>
 
-    <section id="internships">
-      <h2>Internships</h2>
-      <ul>
-        <li><span><strong>Tencent</strong>, LLM Algorithm Intern</span><span class="dates">May – Sep 2026</span></li>
-        <li><span><strong>ByteDance</strong>, Multimodal LLM Algorithm Intern</span><span class="dates">Jan – May 2026</span></li>
-        <li><span><strong>ByteDance</strong>, LLM Algorithm Intern</span><span class="dates">Aug 2025 – Jan 2026</span></li>
-        <li><span><strong>Alibaba</strong>, LLM Algorithm Intern</span><span class="dates">Apr – Aug 2025</span></li>
-      </ul>
-    </section>
+      <section id="education">
+        <h2>Education</h2>
+        <ul class="records">
+          <li>
+            <div class="entry"><strong>Beijing University of Posts and Telecommunications</strong><span class="date">2024 – 2027 (expected)</span></div>
+            <p>Master’s degree in Network and Information Security</p>
+          </li>
+          <li>
+            <div class="entry"><strong>Guangzhou University</strong><span class="date">2020 – 2024</span></div>
+            <p>Bachelor’s degree in Information Security</p>
+          </li>
+        </ul>
+      </section>
 
-    <section id="honors">
-      <h2>Honors</h2>
-      <ul>
-        <li><span>National Scholarship</span><span class="dates">2026–2027</span></li>
-      </ul>
-    </section>
-    <footer><span>Yi Lin</span><a href="#top">Back to top ↑</a></footer>
-  </main>
+      <section id="internships">
+        <h2>Internships</h2>
+        <ul class="records">
+          <li>
+            <div class="entry"><span><strong>Tencent</strong>, LLM Algorithm Intern</span><span class="date">May – Sep 2026</span></div>
+            <p>Developed embeddings for ad moderation to match ads with relevant policies and identify potential violations.</p>
+          </li>
+          <li>
+            <div class="entry"><span><strong>ByteDance</strong>, Multimodal LLM Algorithm Intern</span><span class="date">Jan – May 2026</span></div>
+            <p>Built an agent that reviews images, video and text together to assess ads against platform policies.</p>
+          </li>
+          <li>
+            <div class="entry"><span><strong>ByteDance</strong>, LLM Algorithm Intern</span><span class="date">Aug 2025 – Jan 2026</span></div>
+            <p>Studied how supervised fine-tuning, reward design and data sampling affect language models for content moderation.</p>
+          </li>
+          <li>
+            <div class="entry"><span><strong>Alibaba</strong>, LLM Algorithm Intern</span><span class="date">Apr – Aug 2025</span></div>
+            <p>Designed and evaluated a customer support system that routes questions by intent and retrieves information to ground its answers.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="honors">
+        <h2>Selected Honors &amp; Awards</h2>
+        <ul class="awards">
+          <li class="entry"><strong>National Scholarship</strong><span class="date">2026–2027</span></li>
+          <li>First Prize, Chinese Mathematics Competitions for College Students</li>
+          <li>Second Prize, Central South Regional Round, National College Cryptography Challenge</li>
+          <li>First-Class Graduate Scholarship, Beijing University of Posts and Telecommunications</li>
+          <li>National Encouragement Scholarship, Guangzhou University</li>
+          <li>First-Class Undergraduate Scholarship, Guangzhou University</li>
+        </ul>
+      </section>
+      <footer><span>Yi Lin · BUPT</span><a href="#top">Back to top ↑</a></footer>
+    </main>
+  </div>
 </body>
 </html>
